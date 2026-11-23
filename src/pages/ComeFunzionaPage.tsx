@@ -190,6 +190,63 @@ function ComeFunzionaPage() {
               </div>
             </section>
 
+            <section className="come-safety" aria-labelledby="esempi-richiesta">
+              <div className="come-safety__header">
+                <h2 id="esempi-richiesta">Come scrivere una richiesta chiara</h2>
+                <p>
+                  Indica la zona, il giorno, una fascia oraria e quello che l’Helper
+                  deve fare. Specifica il compenso per l’aiuto e tienilo distinto
+                  dalle eventuali spese da sostenere, come il costo della spesa
+                  o del parcheggio.
+                </p>
+              </div>
+
+              <div className="come-benefits">
+                <article className="come-benefit">
+                  <h3>Spesa e commissioni</h3>
+                  <p>
+                    «Cerco una persona per ritirare una spesa già ordinata in zona
+                    Villaggio Mosè, venerdì tra le 17 e le 19. Sono due borse,
+                    da consegnare al secondo piano con ascensore.»
+                  </p>
+                  <p>
+                    Indica se l’ordine è già pagato e se chi ritira deve portare
+                    borse o mostrare un codice di ritiro. Condividi il codice
+                    in chat dopo aver scelto l’Helper.
+                  </p>
+                </article>
+
+                <article className="come-benefit">
+                  <h3>Accompagnamenti</h3>
+                  <p>
+                    «Cerco compagnia per andare a un appuntamento in centro
+                    ad Agrigento, martedì mattina. Ci spostiamo a piedi.
+                    Mi serve una persona anche per il ritorno.»
+                  </p>
+                  <p>
+                    Specifica il mezzo, il tempo di attesa e se serve il ritorno.
+                    Per organizzare lo spostamento bastano le esigenze pratiche,
+                    come evitare scale o prevedere una sosta.
+                  </p>
+                </article>
+
+                <article className="come-benefit">
+                  <h3>Piccoli lavori in casa</h3>
+                  <p>
+                    «Cerco aiuto per montare una libreria a tre ripiani.
+                    Ho già le istruzioni e i pezzi. Sono disponibile sabato
+                    mattina in zona San Leone.»
+                  </p>
+                  <p>
+                    Descrivi dimensioni e attrezzi disponibili. Se il lavoro
+                    richiede una qualifica, come un intervento sull’impianto
+                    elettrico, consulta la sezione{' '}
+                    <Link to="/professionisti">Professionisti</Link>.
+                  </p>
+                </article>
+              </div>
+            </section>
+
             <section className="come-faq-block">
               <div className="come-faq">
                 <h2>Domande frequenti</h2>
@@ -206,6 +263,36 @@ function ComeFunzionaPage() {
                   <p>
                     Puoi leggere il messaggio di candidatura, valutare il profilo e
                     scegliere la persona più adatta.
+                  </p>
+                </details>
+
+                <details>
+                  <summary>Quali dettagli condivido nella richiesta e quali in chat?</summary>
+                  <p>
+                    Nella richiesta indica la zona e i dettagli necessari per capire
+                    l’attività. Concorda indirizzo preciso e punto di incontro in chat
+                    dopo aver scelto l’Helper. Evita di inserire documenti, dati
+                    sanitari o credenziali nella descrizione.
+                  </p>
+                </details>
+
+                <details>
+                  <summary>Cosa scrivo quando mi candido come Helper?</summary>
+                  <p>
+                    Conferma la tua disponibilità, spiega come svolgeresti
+                    l’attività e chiarisci eventuali limiti. Per una consegna,
+                    ad esempio, indica se ti muovi a piedi o in auto e quanto
+                    peso puoi trasportare. Usa la chat per concordare i dettagli.
+                  </p>
+                </details>
+
+                <details>
+                  <summary>Quando serve la verifica dell’identità?</summary>
+                  <p>
+                    Per pubblicare una richiesta o candidarti devi completare
+                    la verifica dell’identità. Segui i passaggi nel tuo account
+                    e consulta l’<Link to="/privacy">informativa privacy</Link>{' '}
+                    per sapere come vengono trattati i dati.
                   </p>
                 </details>
 
