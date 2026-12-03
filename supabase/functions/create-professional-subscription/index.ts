@@ -7,8 +7,6 @@ const supabaseUrl = Deno.env.get("SUPABASE_URL");
 const serviceRoleKey = Deno.env.get("SERVICE_ROLE_KEY");
 const siteUrl = Deno.env.get("SITE_URL") ?? "https://www.elpyo.com";
 
-const professionalPriceId = "price_1TvZzgCwt7Wup76QSgLwcu6q";
-
 if (!stripeSecretKey) throw new Error("Missing STRIPE_SECRET_KEY");
 if (!supabaseUrl) throw new Error("Missing SUPABASE_URL");
 if (!serviceRoleKey) throw new Error("Missing SERVICE_ROLE_KEY");
@@ -146,7 +144,12 @@ Deno.serve(async (req) => {
 
       line_items: [
         {
-          price: professionalPriceId,
+          price_data: {
+            currency: "eur",
+            unit_amount: 900,
+            recurring: { interval: "month" },
+            product_data: { name: "ELPYO Professionista Verificato" },
+          },
           quantity: 1,
         },
       ],

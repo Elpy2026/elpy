@@ -1696,7 +1696,7 @@ onClick={() => navigate(-1)}
 
                       <p>
                         Controlla l’anteprima e attiva il piano Professionista
-                        Verificato da 25 € al mese.
+                        Verificato da 9 € al mese.
                       </p>
                     </div>
 
@@ -1877,7 +1877,7 @@ onClick={() => navigate(-1)}
                         </h3>
 
                         <div style={{ margin: "18px 0 20px" }}>
-                          <strong style={{ fontSize: "38px" }}>25 €</strong>
+                          <strong style={{ fontSize: "38px" }}>9 €</strong>
                           <span style={{ color: "#64748b" }}> / mese</span>
                         </div>
 

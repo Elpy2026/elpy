@@ -1,29 +1,34 @@
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import termini from './termini.txt?raw'
+import allegato from './allegato-a.txt?raw'
 
-function TerminiPage() {
+function renderDocument(document: string) {
+  return document.trim().split('\n').filter(line => line.trim()).map((line, index) =>
+    /^(Art\. \d+|A\.\d+\s)/.test(line)
+      ? <h2 key={index}>{line}</h2>
+      : <p key={index}>{line.trim()}</p>,
+  )
+}
+
+export default function TerminiPage() {
+  const [, ...corpo] = termini.split('\n')
+  const [, , ...clausole] = allegato.split('\n')
+
   return (
     <div className="landing">
       <Header />
       <main className="page-main">
         <section className="section legal-page">
           <div className="container legal-page__container">
-            <p className="hero__badge">Termini</p>
-            <h1>Termini di Utilizzo</h1>
-
-            <p>I presenti termini disciplinano l’uso della piattaforma Elpyoo.</p>
-
-            <h2>Natura del servizio</h2>
-            <p>Elpyoo è una piattaforma digitale che mette in contatto persone che cercano aiuto con persone disponibili a offrire supporto. Elpyoo non è datore di lavoro, agenzia interinale o impresa che esegue direttamente i servizi.</p>
-
-            <h2>Responsabilità utenti</h2>
-            <p>Gli utenti sono responsabili delle informazioni pubblicate, degli accordi presi, dei compensi concordati e del proprio comportamento.</p>
-
-       <h2>Limitazione di responsabilità</h2>
-            <p>Nei limiti consentiti dalla legge, Elpyoo non risponde di danni, controversie, inadempimenti o comportamenti degli utenti.</p>
-
-            <h2>Sospensione account</h2>
-            <p>Elpyoo può sospendere o chiudere account in caso di abuso, violazione dei termini o comportamenti contrari alla legge.</p>
+            <h1>Termini e Condizioni Generali di Utilizzo della Piattaforma Elpyo</h1>
+            <p><a href="#allegato-a">Allegato A — Condizioni specifiche per categoria di attività</a></p>
+            <p><a href="/privacy">Informativa sulla privacy</a></p>
+            {renderDocument(corpo.join('\n'))}
+            <section id="allegato-a">
+              <h2>Allegato A — Condizioni specifiche per categoria di attività</h2>
+              {renderDocument(clausole.join('\n'))}
+            </section>
           </div>
         </section>
       </main>
@@ -31,5 +36,3 @@ function TerminiPage() {
     </div>
   )
 }
-
-export default TerminiPage
