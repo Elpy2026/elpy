@@ -43,12 +43,13 @@ export default function OpenRequests() {
   },[visit])
 
   const selected = normalize(city)
+  const place = (/^a/i.test(selected) ? ' ad ' : ' a ') + city.trim()
   const visible = rows.filter(row => !selected || normalize(row.city) === selected)
   const cities = Array.from(new Map(rows.map(row => [normalize(row.city),row.city.trim()])).values()).sort()
   return <div style={{marginBlock:12}}>
     <button type="button" className="home-text-link" style={{cursor:'pointer',background:'none',border:0,padding:'10px 0',textDecoration:'underline'}}
       onClick={() => {setStatus('loading');setVisit(1);panel.current?.showModal()}}>
-      Vedi le richieste aperte{selected ? ' a '+city.trim() : ' nella tua città'} →
+      Vedi le richieste aperte{selected ? place : ' nella tua città'} →
     </button>
     <dialog ref={panel} aria-labelledby="open-title" onClose={() => setVisit(0)}
       style={{margin:'auto',width:'min(92vw,540px)',maxHeight:'85dvh',overflowY:'auto',padding:24,border:0,borderRadius:22,background:'white',color:'#173645',textAlign:'left',boxShadow:'0 18px 80px #1235'}}>
@@ -68,7 +69,7 @@ export default function OpenRequests() {
       <datalist id="active-cities">{cities.map(name=><option key={name} value={name}/>)}</datalist>
       <div role="status">{status==='loading' ? 'Cerco le richieste…' : status==='error' ?
         <>Caricamento non riuscito. <button type="button" onClick={()=>setVisit(v=>v+1)}>Riprova</button></> :
-        status==='ready' && (visible.length ? 'Richieste trovate: '+visible.length : 'Nessuna richiesta aperta'+(selected?' a '+city.trim():'')+' al momento.')}</div>
+        status==='ready' && (visible.length ? 'Richieste trovate: '+visible.length : 'Nessuna richiesta aperta'+(selected?place:'')+' al momento.')}</div>
       {status==='ready' && visible.map((row,i)=><article key={i} style={{paddingBlock:14,borderTop:'1px solid #deeaec'}}>
         <strong>{CATEGORIES.find(c=>c===row.category) || 'Aiuto quotidiano'}</strong>
         <div>{row.city} · {new Date(row.request_date+'T12:00:00').toLocaleDateString('it-IT',{day:'numeric',month:'long'})}
