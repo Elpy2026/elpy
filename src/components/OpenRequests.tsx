@@ -47,7 +47,14 @@ export default function OpenRequests() {
   const visible = rows.filter(row => !selected || normalize(row.city) === selected)
   const cities = Array.from(new Map(rows.map(row => [normalize(row.city),row.city.trim()])).values()).sort()
   return <div style={{marginBlock:12}}>
-    <button type="button" className="home-text-link" style={{cursor:'pointer',background:'none',border:0,padding:'10px 0',textDecoration:'underline'}}
+    <button type="button" style={{
+        display:'block', boxSizing:'border-box', maxWidth:'100%', minHeight:44,
+        padding:'10px 18px', borderRadius:22, border:'1px solid #e8c657',
+        background:'#ffeb99', color:'#193443', cursor:'pointer',
+        fontFamily:'inherit', fontWeight:700, fontSize:15, lineHeight:1.4,
+        whiteSpace:'normal', overflowWrap:'anywhere', textAlign:'center',
+        boxShadow:'0 2px 4px rgba(90,65,0,.10)'
+      }}
       onClick={() => {setStatus('loading');setVisit(1);panel.current?.showModal()}}>
       Vedi le richieste aperte{selected ? place : ' nella tua città'} →
     </button>
