@@ -1,3 +1,4 @@
+import OpenRequests from './OpenRequests'
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
@@ -53,6 +54,7 @@ export default function Hero() {
             <Link to="/offro-aiuto" className="btn btn--primary">Inizia ad aiutare <span aria-hidden="true">↗</span></Link>
             <Link to="/cerco-aiuto" className="btn btn--secondary">Cerco aiuto <span aria-hidden="true">↗</span></Link>
           </div>
+          <OpenRequests />
           <span className="home-story__seal"><ElpyoIcon name="community" /> Persone reali. Aiuto concreto.</span>
         </div>
         <div className="home-story__art home-scenes" role="region" aria-roledescription="carosello" aria-label="Quattro modi di aiutare con Elpyo"
